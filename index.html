@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102f29">
+<title>Kalėdos pas Simoną ir Karolį 2026</title>
+<meta name="description" content="Kalėdinė viktorina suaugusiųjų šeimos vakarui lietuvių kalba. Komandos renkasi klausimus iš šešių temų po 100–500 taškų, vedėjas rodo atsakymą ir skiria taškus. Tamsiai žalia šventinė lenta su eglute, protmūšio (Jeopardy) tipo žaidimas.">
+<style>
+:root{color-scheme:dark;--bg:#0b211d;--panel:#14352d;--panel2:#1a4035;--ink:#fff8e9;--muted:#c0d2c8;--gold:#ffda8b;--line:#35564a;--red:#a83c46;--shadow:0 12px 32px #0004}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#254b3b 0,transparent 42%),radial-gradient(ellipse at 100% 35%,#18392f 0,transparent 42%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:default}
+.wrap{width:min(1200px,100%);margin:auto;padding:20px 24px 36px}
+.hero{position:relative;overflow:hidden;border:1px solid #6d704e;border-radius:26px;background:linear-gradient(112deg,#183c2e 0%,#235442 58%,#183b31 100%);box-shadow:var(--shadow);min-height:192px;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background-image:radial-gradient(circle,#fff6d0 1px,transparent 1.8px),radial-gradient(circle,#fff6d0 1.1px,transparent 1.8px);background-size:45px 41px,73px 67px;background-position:5px 7px,23px 15px}
+.hero-copy{position:relative;z-index:1;padding:25px 30px;max-width:76%}
+.eyebrow{margin:0 0 7px;color:var(--gold);font-size:.77rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.04;letter-spacing:-.04em;margin:0 0 9px;color:#fff4d9}
+.hero-copy .sub{color:#d8e6d9;margin:0;font-size:clamp(.95rem,1.8vw,1.12rem)}
+.hero-art{position:absolute;width:31%;height:100%;right:0;bottom:0;pointer-events:none}
+.toolbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin:15px 0 20px}
+.btn{border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:10px 14px;font-weight:700;font-size:.92rem;line-height:1.3}
+.btn:hover:not(:disabled){background:var(--panel2);border-color:#77917b}
+.btn:disabled{opacity:.42}
+.btn.primary{background:var(--gold);color:#32240d;border-color:var(--gold)}
+.btn.primary:hover{background:#ffe5a8;color:#32240d}
+.btn.danger{background:#6e3036;border-color:#a8585b}
+.btn.subtle{background:transparent}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.section-head h2{font-size:1.23rem;letter-spacing:-.02em;margin:0}
+.meta{color:var(--muted);font-size:.87rem}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:24px}
+.score{text-align:left;border:1px solid var(--line);border-radius:15px;padding:13px 15px;background:var(--panel);position:relative;min-width:0}
+.score.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px #ffda8b66;background:linear-gradient(130deg,#294838,#18382e)}
+.score .team-name{font-weight:750;overflow-wrap:anywhere;display:block;padding-right:2px}
+.score .points{display:block;color:var(--gold);font-size:1.85rem;font-weight:850;line-height:1.25;font-variant-numeric:tabular-nums}
+.score .points.neg{color:#ff9d9d}
+.turn-tag{display:block;font-size:.72rem;color:var(--gold);font-weight:800;letter-spacing:.06em;text-transform:uppercase;min-height:1.1em}
+.board-wrap{margin-bottom:20px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+.category{--cat:#e7ad78;--tint:#402d24;border:1px solid var(--line);border-top:3px solid var(--cat);border-radius:16px;background:#102d25;padding:9px;min-width:0}
+.category h3{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;min-height:79px;margin:0 0 8px;padding:6px 2px;color:var(--cat);font-size:clamp(.86rem,1.55vw,1.08rem);line-height:1.15;overflow-wrap:anywhere}
+.cat-icon{font-size:1.8rem;line-height:1.15}
+.tile{width:100%;display:block;border:1px solid color-mix(in srgb,var(--cat),transparent 42%);border-radius:10px;background:linear-gradient(145deg,var(--tint),#17362c);color:var(--cat);font-size:clamp(1.25rem,2.4vw,1.85rem);font-weight:850;font-variant-numeric:tabular-nums;min-height:56px;margin:0 0 7px;box-shadow:inset 0 1px #ffffff16;transition:transform .15s,filter .15s}
+.tile:last-child{margin-bottom:0}
+.tile:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.22)}
+.tile:disabled{color:#9aafa0;background:#183329;border-color:#294338;box-shadow:none;font-size:1.08rem;font-weight:650}
+.progress{height:6px;background:#274536;border-radius:10px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d4ad65,#ffe1a0);border-radius:10px;transition:width .2s}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:.88rem}
+dialog{color:var(--ink);background:linear-gradient(150deg,#1b4033,#102d25);border:1px solid #66816b;border-radius:22px;box-shadow:0 22px 65px #0008;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#071510b8;backdrop-filter:blur(4px)}
+.dialog-in{padding:23px}
+.dialog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}
+.dialog-top h2{margin:0;font-size:1.45rem;line-height:1.2}
+.close{border:1px solid var(--line);border-radius:9px;background:transparent;width:36px;height:36px;font-size:1.3rem;flex:none}
+.pill{display:inline-block;border:1px solid #70816a;color:var(--gold);border-radius:20px;padding:5px 10px;font-size:.8rem;font-weight:800;margin-bottom:12px}
+.quip{color:var(--gold);font-size:.92rem;line-height:1.45;font-style:italic;margin:0 0 9px}
+.question-text{font-size:clamp(1.2rem,3vw,1.65rem);line-height:1.42;font-weight:700;white-space:pre-line;margin:0 0 18px}
+.answer{border:1px solid #95865d;border-radius:13px;background:#354331;padding:14px 16px;margin:0 0 18px}
+.answer strong{display:block;color:var(--gold);font-size:1.16rem;line-height:1.45}
+.answer p{color:#e2e8d9;margin:5px 0 0;line-height:1.5}
+.label{display:block;margin:0 0 6px;font-size:.86rem;color:var(--muted);font-weight:700}
+select,input{width:100%;border:1px solid #55705c;background:#102c23;color:var(--ink);border-radius:9px;padding:10px 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.actions .btn{flex:1}
+.rules-list{padding-left:22px;line-height:1.55}
+.rules-list li{margin:8px 0}
+.team-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.team-row input{min-width:0}
+.team-row button{flex:none}
+.result-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:11px 0}
+.result-row strong{color:var(--gold)}
+.result-title{font-family:Georgia,serif;color:var(--gold);font-size:1.5rem;margin-bottom:6px}
+[hidden]{display:none!important}
+@media(min-width:1000px){.wrap{padding-top:27px}.hero{min-height:215px}.tile{min-height:65px}.category h3{min-height:91px}}
+@media(max-width:850px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}.category h3{min-height:60px}.tile{min-height:48px}.hero-copy{max-width:78%}}
+@media(max-width:520px){.wrap{padding:10px 10px 24px}.hero{border-radius:18px;min-height:145px}.hero-copy{padding:17px 13px;max-width:82%}.hero-art{width:25%;opacity:.8}.eyebrow{font-size:.62rem;letter-spacing:.1em}h1{font-size:2rem}.toolbar{margin:10px 0 15px;justify-content:flex-start;gap:6px}.toolbar .btn{padding:8px 9px;font-size:.77rem}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category{padding:7px;border-radius:12px}.category h3{min-height:55px;font-size:.9rem}.cat-icon{font-size:1.45rem}.tile{min-height:43px;margin-bottom:5px;font-size:1.35rem}.scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:17px}.score{padding:9px;border-radius:11px}.score .team-name{font-size:.86rem}.score .points{font-size:1.4rem}.turn-tag{font-size:.63rem}.section-head h2{font-size:1.05rem}.meta{font-size:.75rem}.dialog-in{padding:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<div class="hero-copy">
+<p class="eyebrow">Šeimos kalėdinė viktorina</p>
+<h1>Kalėdos pas Simoną ir Karolį 2026</h1>
+<p class="sub">6 temos · 30 klausimų · 100–500 taškų</p>
+</div>
+<svg class="hero-art" viewBox="0 0 290 215" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+<defs>
+<linearGradient id="tree" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#98b78a"/><stop offset="1" stop-color="#3d7558"/></linearGradient>
+<linearGradient id="bauble" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e77c70"/><stop offset="1" stop-color="#852d3c"/></linearGradient>
+</defs>
+<g opacity=".8" fill="#ffdf92"><path d="M37 29l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/><path d="M267 57l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><circle cx="61" cy="106" r="2"/><circle cx="229" cy="18" r="2"/></g>
+<path d="M0 204Q45 183 89 199T183 197T290 193V215H0Z" fill="#315744"/>
+<path d="M160 180h13v22h-13z" fill="#a58659"/>
+<path d="M167 38l-35 60h17l-39 51h23l-35 38q70 12 139 0l-35-38h22l-40-51h18z" fill="url(#tree)" stroke="#aac49a" stroke-width="1.5"/>
+<path d="M167 27l4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z" fill="#ffda8b"/>
+<path d="M134 98q33 20 64 0M115 144q51 27 103 0M105 174q59 21 124 0" fill="none" stroke="#f1ca7d" stroke-width="3" stroke-linecap="round"/>
+<g fill="#e97364"><circle cx="151" cy="105" r="5"/><circle cx="181" cy="83" r="5"/><circle cx="194" cy="141" r="5"/><circle cx="134" cy="157" r="5"/><circle cx="170" cy="179" r="5"/></g>
+<g fill="#ffe2a1"><circle cx="168" cy="72" r="3"/><circle cx="177" cy="122" r="4"/><circle cx="150" cy="135" r="4"/><circle cx="200" cy="166" r="4"/></g>
+<path d="M57 148v15" stroke="#e8c67d" stroke-width="2"/><rect x="51" y="160" width="12" height="8" rx="2" fill="#e8c67d"/><circle cx="57" cy="180" r="15" fill="url(#bauble)"/><path d="M43 180q14-8 28 0" stroke="#f7bd83" stroke-width="2" fill="none"/>
+</svg>
+</header>
+<nav class="toolbar" aria-label="Žaidimo valdymas">
+<button class="btn" id="rulesBtn">📜 Taisyklės</button>
+<button class="btn" id="teamsBtn">👥 Komandos</button>
+<button class="btn" id="resultsBtn">🏆 Rezultatai</button>
+<button class="btn subtle" id="undoBtn" disabled>↶ Atšaukti ėjimą</button>
+<button class="btn subtle" id="resetBtn">↻ Pradėti iš naujo</button>
+</nav>
+<section aria-labelledby="scoreTitle">
+<div class="section-head"><h2 id="scoreTitle">Komandų taškai</h2><span class="meta">Paspauskite komandą, jei keičiate ėjimą</span></div>
+<div class="scores" id="scores"></div>
+</section>
+<section class="board-wrap" aria-labelledby="boardTitle">
+<div class="section-head"><h2 id="boardTitle">Klausimų lenta</h2><span class="meta" id="progressText">0 iš 30</span></div>
+<div class="board" id="board"></div>
+<div class="progress" role="progressbar" aria-label="Atsakytų klausimų dalis" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progress"><span id="progressBar"></span></div>
+<div class="foot"><span>Pasirinkite temą ir taškų vertę.</span><span id="turnText"></span></div>
+</section>
+</main>
+<dialog id="questionDialog" aria-labelledby="questionTitle">
+<div class="dialog-in">
+<div class="dialog-top"><h2 id="questionTitle">Klausimas</h2><button class="close" data-close="questionDialog" aria-label="Uždaryti">×</button></div>
+<div class="pill" id="questionPill"></div>
+<p class="quip" id="questionQuip"></p>
+<p class="question-text" id="questionText"></p>
+<div class="answer" id="answerBox" hidden><span class="label">Atsakymas</span><strong id="answerText"></strong><p id="answerNote"></p></div>
+<div id="teamSelectWrap"><label class="label" for="teamSelect">Atsako komanda</label><select id="teamSelect"></select></div>
+<div class="actions" id="revealActions"><button class="btn primary" id="revealBtn">👁 Rodyti atsakymą</button></div>
+<div class="actions" id="scoreActions" hidden>
+<button class="btn primary" id="correctBtn">✓ Teisingai</button>
+<button class="btn danger" id="wrongBtn">✗ Neatsakė</button>
+<button class="btn" id="skipBtn">Praleisti · 0</button>
+</div>
+</div>
+</dialog>
+<dialog id="rulesDialog" aria-labelledby="rulesTitle"><div class="dialog-in">
+<div class="dialog-top"><h2 id="rulesTitle">📜 Kaip žaisti?</h2><button class="close" data-close="rulesDialog" aria-label="Uždaryti">×</button></div>
+<ol class="rules-list">
+<li>Susiskirstykite į 2–6 komandas ir įrašykite jų pavadinimus.</li>
+<li>Pažymėta komanda pasirenka temą ir vertę nuo 100 iki 500. Didesnė vertė reiškia sunkesnį klausimą.</li>
+<li>Perskaitykite klausimą garsiai. Pasitarę spauskite „Rodyti atsakymą".</li>
+<li>Teisingas atsakymas prideda pasirinktus taškus. Jei komanda neatsako arba suklysta, tiek pat taškų atimama, todėl sąskaita gali tapti ir minusinė.</li>
+<li>Ėjimas pereina kitai komandai. Jei reikia, paskutinį ėjimą galite atšaukti.</li>
+<li>Laimi daugiausia taškų surinkusi komanda. Jei taškai lygūs, laimėtojai dalijasi garbę!</li>
+</ol>
+<p class="meta">Ginčus sprendžia vedėjas, jo žodis galutinis. Už juokingiausią neteisingą atsakymą vedėjas gali skirti paguodos mandariną.</p>
+<button class="btn primary" data-close="rulesDialog">Supratau</button>
+</div></dialog>
+<dialog id="teamsDialog" aria-labelledby="teamsTitle"><div class="dialog-in">
+<div class="dialog-top"><h2 id="teamsTitle">👥 Komandos</h2><button class="close" data-close="teamsDialog" aria-label="Uždaryti">×</button></div>
+<p class="meta" id="teamsHint"></p>
+<div id="teamFields"></div>
+<div class="actions"><button class="btn" id="addTeamBtn">＋ Pridėti komandą</button><button class="btn primary" id="saveTeamsBtn">Išsaugoti</button></div>
+</div></dialog>
+<dialog id="resultsDialog" aria-labelledby="resultsTitle"><div class="dialog-in">
+<div class="dialog-top"><h2 id="resultsTitle">🏆 Rezultatai</h2><button class="close" data-close="resultsDialog" aria-label="Uždaryti">×</button></div>
+<div id="resultContent"></div>
+<div class="actions"><button class="btn primary" data-close="resultsDialog">Grįžti į lentą</button></div>
+</div></dialog>
+<dialog id="resetDialog" aria-labelledby="resetTitle"><div class="dialog-in">
+<div class="dialog-top"><h2 id="resetTitle">Pradėti iš naujo?</h2><button class="close" data-close="resetDialog" aria-label="Uždaryti">×</button></div>
+<p>Visi taškai ir panaudoti klausimai bus atstatyti. Komandų pavadinimai liks.</p>
+<div class="actions"><button class="btn" data-close="resetDialog">Atšaukti</button><button class="btn danger" id="confirmResetBtn">Atstatyti žaidimą</button></div>
+</div></dialog>
+<script>
+"use strict";
+const categories = [
+ {name:"Kalėdų spalvos",icon:"🎨",color:"#f6a7b3",tint:"#482a32",items:[["Kurios dvi spalvos laikomos tradicinėmis Kalėdų spalvomis?", "Raudona ir žalia", "Tokios pat spalvos būna ir veidas po trečios porcijos mišrainės."], ["Kokios spalvos staltiese tradiciškai dengiamas Kūčių stalas?", "Balta", "Balta ji išlieka maždaug iki burokėlių pasirodymo."], ["Kokia yra advento liturginė spalva, matoma ant kunigų drabužių?", "Violetinė", "Rimties ir laukimo spalva. Ir labai gražus vardas, beje."], ["Advento vainike trys žvakės dažnai būna violetinės, o viena, uždegama trečiąjį sekmadienį, kitokia. Kokios ji spalvos?", "Rožinė", "Tai džiaugsmo, „Gaudete" sekmadienio žvakė: pusė laukimo jau už nugaros."], ["Raudonos puansetijos („Kalėdų žvaigždės") dalys nėra žiedlapiai. Kas tai ir kokios spalvos yra tikrieji jos žiedai?", "Pažiedlapiai (pakitę lapai); tikrieji žiedai smulkūs, gelsvi", "Gėlė visus metus apgaudinėjo, o mes ją dar ir laistėme."]]},
+ {name:"Mįslės",icon:"🧩",color:"#d4b8ff",tint:"#382c48",items:[["Žiemą vasarą ta pačia spalva.", "Eglė", "Dėdės megztinis irgi tiktų, bet teisingas atsakymas yra eglė."], ["Balta staltiesė visą lauką užkloja.", "Sniegas", "Vienintelė staltiesė, kurios nereikia nei skalbti, nei lyginti."], ["Be kirvio, be kaltų tiltą pastato.", "Šaltis (ledas)", "Ir be sąmatos, be konkurso, per vieną naktį."], ["Mažas puodelis, bet gardi košelė.", "Riešutas", "Tik atidarymo instrukcija sudėtingesnė nei jogurto."], ["Kūnas vaškinis, širdis lininė, galva ugninė.", "Žvakė", "Vaškinis kūnas ir ugninė galva: maždaug taip jaučiamės antrą Kalėdų dieną."]]},
+ {name:"Tradicijos ir burtai",icon:"🔮",color:"#ffd391",tint:"#493526",items:[["Kas traukiama iš po staltiesės spėjant, koks bus gyvenimas?", "Šiaudas (šieno stiebelis)", "Ilgas reiškia ilgą gyvenimą. Trumpą ištraukę paprastai prašo traukti dar kartą."], ["Kas, pasak tikėjimo, Kūčių naktį prabyla žmonių balsu?", "Gyvuliai", "Klausytis jų nepatariama. Be to, katė apie jus ir taip viską žino."], ["Kodėl po Kūčių vakarienės stalas per naktį paliekamas nenukraustytas?", "Maistas paliekamas mirusių artimųjų vėlėms", "Geriausias metų pasiteisinimas neplauti indų, ir dar su protėvių palaiminimu."], ["Mergina Kūčių vakarą atneša glėbį malkų arba apkabina tvoros statinius ir suskaičiuoja. Ką reiškia porinis skaičius?", "Kitais metais ištekės (turės porą)", "Jei išėjo neporinis, visada galima nepastebimai įmesti dar vieną pliauską."], ["Kaip vadinamas senas kelmas ar rąstas, kurį per Kalėdas lietuviai vilkdavo per kaimą ir sudegindavo?", "Blukis", "Blukio vilkimas: su juo sudegdavo visos senųjų metų bėdos. Šiandien tam turime sausio išpardavimus."]]},
+ {name:"Kalėdinė matematika",icon:"🧮",color:"#9ed9f3",tint:"#243a45",items:[["Prie Kūčių stalo sėdi 8 žmonės, ant stalo 12 patiekalų. Kiekvienas paragauja po vieną šaukštą kiekvieno patiekalo. Kiek šaukštų iš viso?", "96", "8 × 12 = 96. Tie, kas sako „aš tik paragausiu", suvalgo daugiausia."], ["Mažiausią pirminį skaičių keliame kvadratu. Kiek tai bus?", "4", "2² = 4. Tiek pat žvakių yra advento vainike."], ["Kiek bus: 1 + 1 × 1 − 1 : 1 − 1²?", "0", "1 + 1 − 1 − 1 = 0. Kas skaičiavo iš eilės, iš kairės į dešinę, tam papildomas kūčiukas nepriklauso."], ["Kalėdų Senio rogių greitis 300 km/h, o vėjo greitis 50 km/h. Kokį kelią jis įveiks per 2 h lėkdamas pavėjui?", "700 km", "(300 + 50) × 2 = 700. Greičio matuokliai elnių kol kas nefiksuoja."], ["Į kalėdinį vakarėlį susirinko 11 šeimos narių. Kiekvienas dalyvis nupirko po dovaną kiekvienam iš kitų. Kiek dovanėlių buvo nupirkta?", "110", "11 × 10 = 110. Iš jų maždaug 40 yra kojinės."]]},
+ {name:"Kūčių stalas",icon:"🍽️",color:"#ffb18b",tint:"#492f26",items:[["Kiek patiekalų tradiciškai dedama ant Kūčių stalo?", "12", "Majonezo indelis ir antra silkės lėkštė atskirais patiekalais nesiskaito."], ["Kokių trijų produktų grupių ant Kūčių stalo neturi būti?", "Mėsos, pieno produktų ir kiaušinių", "Todėl dvylika patiekalų dažnai reiškia dvylika silkės pavidalų."], ["Ką simbolizuoja dvylika Kūčių patiekalų? Pakanka vieno paaiškinimo.", "12 metų mėnesių arba 12 apaštalų", "Paragauti reikia visų, kad kiekvienas mėnuo būtų sotus. Dieta prasideda sausį."], ["Kūčiukai skirtinguose Lietuvos regionuose vadinami įvairiai. Pasakykite bent du kitus jų pavadinimus.", "Šližikai, prėskučiai, kleckučiai, parpeliai, skrebučiai, kalėdukai, riešutėliai (užtenka dviejų)", "Kad ir kaip vadinsi, iki Kalėdų ryto jų vis tiek nebelieka."], ["Kaip vadinamas senovinis patiekalas iš virtų grūdų su medumi, nuo kurio kilo žodis „Kūčios"?", "Kūčia", "Atsakymas visą laiką buvo klausime. Kartais gyvenimas būna toks paprastas."]]},
+ {name:"Eglutė ir papuošalai",icon:"🎄",color:"#b9df9c",tint:"#30432d",items:[["Kas tradiciškai puošia eglutės viršūnę ir primena Betliejų?", "Žvaigždė", "Ją uždeda aukščiausias šeimos narys arba tas, kuris nebijo kopėčių."], ["Kaip vadinami tradiciniai lietuviški eglutės papuošalai, veriami iš šiaudelių?", "Šiaudinukai", "Ekologiški, lengvi ir nedūžta, kai eglę užpuola katė."], ["Kurioje šalyje XVI a. atsirado paprotys per Kalėdas namuose puošti eglutę?", "Vokietijoje", "Nuo tada visas pasaulis sausį siurbia spyglius."], ["Kurios dvi Baltijos šalių sostinės ginčijasi, kurioje iš jų pastatyta pirmoji vieša Kalėdų eglė?", "Ryga ir Talinas", "Ginčas tęsiasi kelis šimtmečius. Vilnius tuo metu ramiai renka gražiausios eglės titulus."], ["Kuriame Vokietijos miestelyje XIX a. pradėti pūsti pirmieji stikliniai eglutės žaisliukai?", "Lauša (Lauscha), Tiuringija", "Nuo tada kasmet bent vienas žaisliukas sudūžta dar nepasiekęs šakos."]]}
+];
+const values = [100,200,300,400,500];
+const quips = [["Apšilimas. Pakanka pažiūrėti į bet kurį megztinį prie stalo.", "Užuomina: tai drąsiausias pasirinkimas, kai meniu yra burokėliai.", "Klausimas tiems, kas per mišias žiūri ne tik į laikrodį.", "Viena žvakė nusprendė išsiskirti iš kolektyvo.", "Botanikos egzaminas. Palangės gėlių augintojai, jūsų valanda."], ["Mįslė, kurią įmena ir tie, kas jau snaudžia.", "Pažiūrėkite pro langą. Jei pasisekė su orais.", "Statybininkas, kuris niekada nevėluoja.", "Užuomina: jį ką tik matėte ant stalo.", "Senovinė mįslė. Močiutės komanda vėl turi pranašumą."], ["Burtas, kuriame svarbu ne greitis, o ilgis.", "Tvarte šią naktį vyksta įdomesni pokalbiai nei prie stalo.", "Klausimas visiems, kas po vakarienės staiga labai pavargsta.", "Senovinė pažinčių programėlė, veikianti be interneto.", "Sunkus klausimas apie sunkų daiktą."], ["Skaičiuotuvus padėkite į šalį. Pirštais galima.", "Kas neprisimena pirminių skaičių, tegul klausia jaunimo.", "Veiksmų tvarka: tema, dėl kurios internete pykstamasi kasmet.", "Fizikos uždavinys su elniais.", "Uždavinys, po kurio pradėsite siūlyti traukti burtus dėl dovanų."], ["Jei šito nežinote, šį vakarą dirbsite prie indų.", "Pagalvokite, ko šį vakarą labiausiai norisi, bet negalima.", "Skaičius ne atsitiktinis, nors šeimininkei kartais atrodo kitaip.", "Tarmių egzaminas prie aguonpienio dubens.", "Klausimas už 500, kurio atsakymą jau ne kartą šiandien ištarėte."], ["Pakelkite akis į viršų. Tiesiogine prasme.", "Rankdarbis, kurio kantrybės reikia daugiau nei šiaudų.", "Kažkas pirmas sugalvojo įsinešti medį į kambarį.", "Kaimynų ginčas, senesnis už ginčą dėl tvoros.", "Klausimas stiklo pūtėjams ir Vokietijos žemėlapio žinovams."]];
+const $ = id => document.getElementById(id);
+const storageKey = "seimos-kaledine-viktorina-suaugusiems-v2";
+const freshState = () => ({names:["Raudoni nykštukai","Žali elfai","Auksiniai kūčiukai","Sidabrinės snaigės"],turn:0,history:[]});
+function validState(s){
+ if(!s || !Array.isArray(s.names) || s.names.length<2 || s.names.length>6 ||
+    !s.names.every(n=>typeof n==="string" && n.trim().length>0 && n.length<=35) ||
+    !Number.isInteger(s.turn) || s.turn<0 || s.turn>=s.names.length ||
+    !Array.isArray(s.history) || s.history.length>30) return false;
+ const seen=new Set();
+ return s.history.every(h=>{
+   if(!h || !/^[0-5]-[0-4]$/.test(h.key) || seen.has(h.key) ||
+      !Number.isInteger(h.team) || h.team<0 || h.team>=s.names.length ||
+      !Number.isInteger(h.prevTurn) || h.prevTurn<0 || h.prevTurn>=s.names.length ||
+      ![0,values[Number(h.key.split("-")[1])],-values[Number(h.key.split("-")[1])]].includes(h.delta)) return false;
+   seen.add(h.key);
+   return true;
+ });
+}
+let state=freshState();
+try{const saved=JSON.parse(localStorage.getItem(storageKey));if(validState(saved))state=saved;else{const old=JSON.parse(localStorage.getItem("seimos-kaledine-viktorina-suaugusiems-v1"));if(validState(old))state={names:old.names,turn:0,history:[]};}}catch(e){}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}}
+function totals(){
+ const result=state.names.map(()=>0);
+ state.history.forEach(h=>result[h.team]+=h.delta);
+ return result;
+}
+function make(tag,cls,content){
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(content!==undefined)el.textContent=content;
+ return el;
+}
+function render(){
+ const scores=totals();
+ const scoreArea=$("scores");
+ scoreArea.replaceChildren();
+ state.names.forEach((name,i)=>{
+   const card=make("button","score"+(i===state.turn?" active":""));
+   card.type="button";
+   card.setAttribute("aria-label",name+", "+scores[i]+" taškų"+(i===state.turn?", dabar žaidžia":", pasirinkti ėjimą"));
+   card.setAttribute("aria-pressed",String(i===state.turn));
+   card.append(make("span","team-name",name),make("span","points"+(scores[i]<0?" neg":""),String(scores[i]).replace("-","−")),make("span","turn-tag",i===state.turn?"Dabar žaidžia":""));
+   card.addEventListener("click",()=>{state.turn=i;save();render();$("scores").children[i].focus();});
+   scoreArea.append(card);
+ });
+ const used=new Set(state.history.map(h=>h.key));
+ const board=$("board");
+ board.replaceChildren();
+ categories.forEach((cat,c)=>{
+   const column=make("section","category");
+   column.style.setProperty("--cat",cat.color);
+   column.style.setProperty("--tint",cat.tint);
+   const heading=make("h3");
+   const icon=make("span","cat-icon",cat.icon);
+   icon.setAttribute("aria-hidden","true");
+   heading.append(icon,make("span","",cat.name));
+   column.append(heading);
+   values.forEach((value,i)=>{
+     const key=c+"-"+i;
+     const tile=make("button","tile",used.has(key)?"✓":String(value));
+     tile.type="button";
+     tile.disabled=used.has(key);
+     tile.setAttribute("aria-label",cat.name+", "+value+" taškų"+(used.has(key)?", atsakyta":""));
+     tile.addEventListener("click",()=>openQuestion(c,i));
+     column.append(tile);
+   });
+   board.append(column);
+ });
+ const count=state.history.length;
+ $("progressText").textContent=count+" iš 30";
+ $("progressBar").style.width=(count/30*100)+"%";
+ $("progress").setAttribute("aria-valuenow",String(count));
+ $("turnText").textContent=count===30?"Visi klausimai baigti!":"Eilė — "+state.names[state.turn];
+ $("undoBtn").disabled=count===0;
+}
+let current=null;
+function openQuestion(c,i){
+ if(state.history.some(h=>h.key===c+"-"+i))return;
+ current={c,i};
+ const cat=categories[c], item=cat.items[i];
+ $("questionTitle").textContent=cat.icon+" "+cat.name;
+ $("questionPill").textContent=values[i]+" taškų";
+ $("questionQuip").textContent=quips[c][i];
+ $("questionText").textContent=item[0];
+ $("answerText").textContent=item[1];
+ $("answerNote").textContent=item[2];
+ $("answerBox").hidden=true;
+ $("revealActions").hidden=false;
+ $("scoreActions").hidden=true;
+ $("teamSelect").replaceChildren();
+ state.names.forEach((name,n)=>{
+   const option=make("option","",name);
+   option.value=String(n);
+   $("teamSelect").append(option);
+ });
+ $("teamSelect").value=String(state.turn);
+ $("correctBtn").textContent="✓ Teisingai · +"+values[i];
+ $("wrongBtn").textContent="✗ Neatsakė · −"+values[i];
+ $("questionDialog").showModal();
+}
+$("revealBtn").addEventListener("click",()=>{
+ $("answerBox").hidden=false;
+ $("revealActions").hidden=true;
+ $("scoreActions").hidden=false;
+ $("correctBtn").focus();
+});
+function scoreQuestion(sign){
+ if(!current || $("answerBox").hidden)return;
+ const key=current.c+"-"+current.i;
+ if(state.history.some(h=>h.key===key))return;
+ const team=Number($("teamSelect").value);
+ if(!Number.isInteger(team) || team<0 || team>=state.names.length)return;
+ state.history.push({key,team,delta:sign*values[current.i],prevTurn:state.turn});
+ state.turn=(team+1)%state.names.length;
+ $("questionDialog").close();
+ save();
+ render();
+ if(state.history.length===30)showResults();
+}
+$("correctBtn").addEventListener("click",()=>scoreQuestion(1));
+$("wrongBtn").addEventListener("click",()=>scoreQuestion(-1));
+$("skipBtn").addEventListener("click",()=>scoreQuestion(0));
+$("questionDialog").addEventListener("close",()=>{current=null;});
+$("undoBtn").addEventListener("click",()=>{
+ const last=state.history.pop();
+ if(!last)return;
+ state.turn=last.prevTurn;
+ save();
+ render();
+});
+$("rulesBtn").addEventListener("click",()=>$("rulesDialog").showModal());
+let draft=[];
+function renderTeamFields(){
+ const locked=state.history.length>0;
+ const fields=$("teamFields");
+ fields.replaceChildren();
+ draft.forEach((name,i)=>{
+   const row=make("div","team-row");
+   const input=make("input");
+   input.value=name;
+   input.maxLength=35;
+   input.setAttribute("aria-label","Komandos "+(i+1)+" pavadinimas");
+   input.addEventListener("input",()=>draft[i]=input.value);
+   row.append(input);
+   if(!locked && draft.length>2){
+     const remove=make("button","btn subtle","×");
+     remove.type="button";
+     remove.setAttribute("aria-label","Pašalinti komandą "+(i+1));
+     remove.addEventListener("click",()=>{draft.splice(i,1);renderTeamFields();});
+     row.append(remove);
+   }
+   fields.append(row);
+ });
+ $("addTeamBtn").hidden=locked;
+ $("addTeamBtn").disabled=draft.length>=6;
+ $("teamsHint").textContent=locked?"Galite keisti komandų pavadinimus. Komandų skaičius keičiamas pradėjus žaidimą iš naujo.":"Įrašykite 2–6 komandų pavadinimus.";
+}
+$("teamsBtn").addEventListener("click",()=>{
+ draft=state.names.slice();
+ renderTeamFields();
+ $("teamsDialog").showModal();
+});
+$("addTeamBtn").addEventListener("click",()=>{
+ if(draft.length>=6)return;
+ draft.push("Komanda "+(draft.length+1));
+ renderTeamFields();
+ $("teamFields").lastElementChild.querySelector("input").focus();
+});
+$("saveTeamsBtn").addEventListener("click",()=>{
+ const names=draft.map(n=>n.trim());
+ if(names.some(n=>!n) || new Set(names.map(n=>n.toLocaleLowerCase("lt"))).size!==names.length){
+   $("teamsHint").textContent="Įrašykite skirtingus, netuščius komandų pavadinimus.";
+   return;
+ }
+ state.names=names;
+ state.turn=Math.min(state.turn,names.length-1);
+ $("teamsDialog").close();
+ save();
+ render();
+});
+function showResults(){
+ const scores=totals();
+ const ranking=state.names.map((name,i)=>({name,points:scores[i]})).sort((a,b)=>b.points-a.points);
+ const max=ranking[0].points;
+ const leaders=ranking.filter(x=>x.points===max);
+ const content=$("resultContent");
+ content.replaceChildren();
+ const finished=state.history.length===30;
+ const title=finished?"🏆 Žaidimo nugalėtojai":"Dabartiniai lyderiai";
+ content.append(make("h3","result-title",title));
+ if(state.history.length===0){
+   content.append(make("p","meta","Dar nė vieno ėjimo. Eglutė laukia pirmųjų taškų!"));
+ }else{
+   content.append(make("p","",leaders.map(x=>x.name).join(" ir ")+" · "+max+" taškų"));
+   if(finished)content.append(make("p","meta",leaders.length>1?"Garbę dalijasi kelios komandos!":"Plojimai nugalėtojams!"));
+ }
+ ranking.forEach((x,i)=>{
+   const row=make("div","result-row");
+   row.append(make("span","",(i+1)+". "+x.name),make("strong","",x.points+" tšk."));
+   content.append(row);
+ });
+ $("resultsDialog").showModal();
+}
+$("resultsBtn").addEventListener("click",showResults);
+$("resetBtn").addEventListener("click",()=>$("resetDialog").showModal());
+$("confirmResetBtn").addEventListener("click",()=>{
+ state={names:state.names.slice(),turn:0,history:[]};
+ $("resetDialog").close();
+ save();
+ render();
+});
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).close()));
+render();
+</script>
+</body>
+</html>
